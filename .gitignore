@@ -1,0 +1,6 @@
+.venv
+dist
+pgwin.egg-info
+pgwindow.egg-info
+prev_versions
+tests

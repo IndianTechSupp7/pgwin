@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgwin"
+version = "0.1.4"
+description = "My custom Python package"
+authors = [{ name = "Vasas Vencel", email = "vencelvasas07@email.com" }]
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = ["pygame-ce", "numpy"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["window*"]
+exclude = ["tests*", ".venv*", "prev_versions*"]
+
+[project.optional-dependencies]
+opengl = ["pygame_shaders"]
