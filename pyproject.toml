@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pgwin"
-version = "0.1.4"
+version = "0.1.5"
 description = "My custom Python package"
 authors = [{ name = "Vasas Vencel", email = "vencelvasas07@email.com" }]
 readme = "README.md"
@@ -13,7 +13,7 @@ dependencies = ["pygame-ce", "numpy"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["window*"]
+include = ["pgwin*"]
 exclude = ["tests*", ".venv*", "prev_versions*"]
 
 [project.optional-dependencies]

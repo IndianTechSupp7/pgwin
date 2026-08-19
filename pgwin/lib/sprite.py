@@ -1,6 +1,6 @@
 import numpy as np
 import pygame
-from window import Window
+from pgwin import Window
 
 
 def clamp(x, mi=0, mx=1):
