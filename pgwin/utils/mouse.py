@@ -1,6 +1,7 @@
 from .event import Event
 from typing import Literal
-
+import weakref
+import inspect
 import numpy as np
 import pygame
 
@@ -49,11 +50,22 @@ class Mouse:
                     triggered = True
                 elif cls._scroll_delta < 0 and btn == 1:
                     triggered = True
+
             if triggered:
-                for func in funcs:
-                    func()
+                alive_funcs = []
+                for func_ref in funcs:
+                    # Resolve weak references (bound methods) or callables (plain functions)
+                    func = func_ref() if isinstance(func_ref, weakref.WeakMethod) else func_ref
+                    
+                    if func is not None:
+                        func()
+                        alive_funcs.append(func_ref)
+                
+                # Prune garbage-collected references
+                cls._callbacks[(state, btn, mode)] = alive_funcs
+
         cls._scroll_delta = 0
-        
+
     @classmethod
     def rel(cls):
         return cls._rel
@@ -63,7 +75,7 @@ class Mouse:
         return cls._scroll_delta
 
     @classmethod
-    def pos(cls, scale=None):
+    def pos(cls, scale=None) -> np.array:
         return cls._pos * (scale or cls._scale)
 
     @classmethod
@@ -87,4 +99,11 @@ class Mouse:
             if not scrolling
             else ("scroll", ["scroll_up", "scroll_down"].index(btn), mode)
         )
-        cls._callbacks.setdefault(key, []).append(func)
+        
+        # Check if function is a bound method on an instance
+        if inspect.ismethod(func):
+            ref = weakref.WeakMethod(func)
+        else:
+            ref = func  # Normal functions don't hold instance memory
+
+        cls._callbacks.setdefault(key, []).append(ref)
